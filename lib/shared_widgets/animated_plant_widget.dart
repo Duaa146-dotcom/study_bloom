@@ -72,35 +72,39 @@ class _AnimatedPlantWidgetState extends State<AnimatedPlantWidget>
       widget.growthStage,
     );
 
-    return GestureDetector(
-      onTap: _handleTap,
-      behavior: HitTestBehavior.opaque,
-      child: AnimatedBuilder(
-        animation: Listenable.merge([_swayController, _tapController]),
-        builder: (context, child) {
-          final breath = 1.0 + (0.03 * math.sin(_swayController.value * math.pi));
-          final swayAngle =
-              0.035 * math.sin((_swayController.value - 0.5) * math.pi);
+    return Semantics(
+      label: '${widget.plantType.arabicName} - ${widget.growthStage.arabicLabel}',
+      button: widget.onTap != null,
+      child: GestureDetector(
+        onTap: _handleTap,
+        behavior: HitTestBehavior.opaque,
+        child: AnimatedBuilder(
+          animation: Listenable.merge([_swayController, _tapController]),
+          builder: (context, child) {
+            final breath = 1.0 + (0.03 * math.sin(_swayController.value * math.pi));
+            final swayAngle =
+                0.035 * math.sin((_swayController.value - 0.5) * math.pi);
 
-          return Transform.scale(
-            scale: breath * _tapScale.value,
-            child: Transform.rotate(
-              angle: swayAngle,
-              alignment: Alignment.bottomCenter,
-              child: child,
-            ),
-          );
-        },
-        child: SizedBox(
-          width: widget.size,
-          height: widget.size,
-          child: Image.asset(
-            assetPath,
-            fit: BoxFit.contain,
-            errorBuilder: (_, _, _) => _BotanicalFallbackIllustration(
-              plantType: widget.plantType,
-              growthStage: widget.growthStage,
-              size: widget.size,
+            return Transform.scale(
+              scale: breath * _tapScale.value,
+              child: Transform.rotate(
+                angle: swayAngle,
+                alignment: Alignment.bottomCenter,
+                child: child,
+              ),
+            );
+          },
+          child: SizedBox(
+            width: widget.size,
+            height: widget.size,
+            child: Image.asset(
+              assetPath,
+              fit: BoxFit.contain,
+              errorBuilder: (_, _, _) => _BotanicalFallbackIllustration(
+                plantType: widget.plantType,
+                growthStage: widget.growthStage,
+                size: widget.size,
+              ),
             ),
           ),
         ),
